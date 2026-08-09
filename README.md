@@ -1,4 +1,4 @@
-# 📰 AjitNews AI
+# 🕵️ AjitNews AI
 
 **AjitNews AI** is an AI-powered News Research Assistant that allows users to analyze multiple news articles by simply providing their URLs and asking questions in natural language. Built using **Retrieval-Augmented Generation (RAG)**, the application retrieves relevant information from the articles and generates accurate, context-aware responses using Google's Gemini Large Language Model.
 
@@ -8,10 +8,7 @@ Instead of manually reading lengthy news articles, users can quickly obtain summ
 
 ## 🖼️ UI Preview
 
-<img width="1920" height="1080" alt="Screenshot (3444)" src="https://github.com/user-attachments/assets/e22149e4-89bd-4fcf-b823-d7d11e1760ca" />
 <img width="1920" height="1080" alt="Screenshot (3445)" src="https://github.com/user-attachments/assets/0d7d8bff-9baa-4dbf-8723-03c7d42cba19" />
-<img width="1920" height="1080" alt="Screenshot (3446)" src="https://github.com/user-attachments/assets/14c99458-f022-4ba3-918f-777ba927523b" />
-
 
 > Add your application screenshot inside the `assets/` folder and update the image path above.
 
