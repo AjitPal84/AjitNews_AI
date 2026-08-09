@@ -1,34 +1,18 @@
 # 📰 AjitNews AI
 
-**AjitNews AI** is an AI-powered News Research Assistant that allows users to analyze multiple news articles by simply providing their URLs and asking questions in natural language. Built using **Retrieval-Augmented Generation (RAG)**, the application retrieves relevant information from the articles and generates accurate, context-aware responses using Google's Gemini Large Language Model.
-
-Instead of manually reading lengthy news articles, users can quickly obtain summaries, insights, and answers grounded in the uploaded content.
+**AjitNews AI** is an AI-powered News Research Assistant that allows users to input multiple news article URLs and ask questions in natural language. The application uses **Retrieval-Augmented Generation (RAG)** to retrieve relevant information from the articles and generate accurate, context-aware answers using a Large Language Model (LLM).
 
 ---
 
-## 🖼️ UI Preview
+## 🚀 Features
 
-<!-- Replace the line below with your actual screenshot -->
-<!-- Example: ![AjitNews AI UI](assets/ui-screenshot.png) -->
-
-> Add your application screenshot inside the `assets/` folder and update the image path above.
-
----
-
-## ✨ Features
-
-- 🔗 Process up to **3 news article URLs** simultaneously.
-- 🤖 Ask questions in **natural language**.
-- ⚡ AI-generated answers powered by **Google Gemini**.
-- 📌 Automatic **TL;DR summary** before every detailed response.
-- 🎯 Choose between **Quick Summary** and **Detailed Analysis**.
-- 🎨 Select response tone:
-  - Formal
-  - Casual
-  - Bullet Points
-- 🔍 Displays **source URLs** for answer verification.
-- 📚 Context-aware answers using **Retrieval-Augmented Generation (RAG)**.
-- 🚀 Fast semantic search with **FAISS Vector Database**.
+- Process multiple news article URLs.
+- Extract and preprocess article content automatically.
+- Generate semantic embeddings for efficient document retrieval.
+- Store embeddings in a FAISS vector database.
+- Ask natural language questions related to the uploaded articles.
+- Generate context-aware answers based only on the retrieved article content.
+- Simple and interactive Streamlit user interface.
 
 ---
 
@@ -36,99 +20,53 @@ Instead of manually reading lengthy news articles, users can quickly obtain summ
 
 | Component | Technology |
 |----------|------------|
-| Programming Language | Python |
+| Language | Python |
 | UI Framework | Streamlit |
-| LLM | Google Gemini |
-| LLM Integration | LangChain |
-| Embedding Model | HuggingFace `all-MiniLM-L6-v2` |
+| LLM Framework | LangChain |
+| LLM | OpenAI GPT |
+| Embeddings | OpenAI Embeddings |
 | Vector Database | FAISS |
 | Document Loader | UnstructuredURLLoader |
-| Environment Variables | python-dotenv |
+| Environment | python-dotenv |
 
 ---
 
 ## ⚙️ How It Works
 
-1. Paste up to **3 news article URLs** into the sidebar.
+1. Enter one or more news article URLs.
 2. Click **Process URLs**.
 3. The application:
-   - Extracts article content.
+   - Loads article content.
    - Splits text into smaller chunks.
-   - Converts chunks into vector embeddings.
-   - Stores embeddings inside a FAISS vector database.
-4. Enter a question related to the uploaded articles.
-5. The application retrieves the most relevant content using semantic similarity search.
-6. Google Gemini generates an answer strictly based on the retrieved context.
-7. The final output includes:
-   - TL;DR Summary
-   - Detailed Answer
-   - Source References
-
----
-
-## 🏗️ Architecture
-
-```text
-News Article URLs
-        │
-        ▼
-UnstructuredURLLoader
-        │
-        ▼
-Text Chunking
-        │
-        ▼
-HuggingFace Embeddings
-        │
-        ▼
-FAISS Vector Database
-        │
-        ▼
-Similarity Search
-        │
-        ▼
-Relevant Context
-        │
-        ▼
-Google Gemini (LLM)
-        │
-        ▼
-Generated Answer + Sources
-```
+   - Generates embeddings using OpenAI Embeddings.
+   - Stores the embeddings in a FAISS vector database.
+4. Enter your question.
+5. The application retrieves the most relevant document chunks using semantic search.
+6. The retrieved context is passed to the OpenAI LLM.
+7. The model generates an answer based on the retrieved information.
 
 ---
 
 ## 📦 Installation
 
-### Clone the Repository
-
 ```bash
+# Clone the repository
 git clone https://github.com/your-username/ajitnews-ai.git
 
 cd ajitnews-ai
-```
 
-### Create Virtual Environment
-
-#### Windows
-
-```bash
+# Create virtual environment
 python -m venv .venv
 
+# Activate virtual environment
+
+# Windows
 .venv\Scripts\activate
-```
 
-#### Linux / macOS
-
-```bash
-python3 -m venv .venv
-
+# macOS/Linux
 source .venv/bin/activate
-```
 
-### Install Dependencies
-
-```bash
+# Install dependencies
 pip install -r requirements.txt
 ```
 
@@ -136,13 +74,11 @@ pip install -r requirements.txt
 
 ## 🔑 Environment Setup
 
-Create a `.env` file inside the project root.
+Create a `.env` file in the project root.
 
 ```env
-GOOGLE_API_KEY=your_google_gemini_api_key
+OPENAI_API_KEY=your_openai_api_key
 ```
-
-You can obtain a free API key from **Google AI Studio**.
 
 ---
 
@@ -152,30 +88,22 @@ You can obtain a free API key from **Google AI Studio**.
 streamlit run main.py
 ```
 
-The application will be available at:
-
-```
-http://localhost:8501
-```
+Open the local URL displayed in the terminal (typically **http://localhost:8501**).
 
 ---
 
-## 📂 Project Structure
+## 📁 Project Structure
 
 ```text
 ajitnews-ai/
 │
-├── .streamlit/
-│   └── config.toml
-│
-├── assets/
-│   └── ui-screenshot.png
-│
 ├── main.py
 ├── requirements.txt
 ├── .env
+├── faiss_store_openai.pkl
 ├── README.md
-└── faiss_index/
+└── assets/
+    └── ui-screenshot.png
 ```
 
 ---
@@ -183,39 +111,23 @@ ajitnews-ai/
 ## 🧠 Core Concepts
 
 - Retrieval-Augmented Generation (RAG)
-- Semantic Search
 - Large Language Models (LLMs)
-- Vector Embeddings
-- FAISS Vector Database
-- Prompt Engineering
+- Semantic Search
+- OpenAI Embeddings
+- Vector Database (FAISS)
 - Document Chunking
+- Similarity Search
 - Context-Aware Question Answering
 
 ---
 
-## 🎯 Applications
+## 📌 Applications
 
 - News Research
-- AI Research Assistant
-- Knowledge Base Search
+- Document Question Answering
+- Knowledge Retrieval
+- Research Assistance
 - Enterprise Document Search
-- Financial News Analysis
-- Market Intelligence
-- Educational Research
-- Content Summarization
-
----
-
-## 🚀 Future Improvements
-
-- PDF and DOCX document support
-- Chat history and conversation memory
-- Multi-language support
-- Voice-based queries
-- Support for multiple LLMs (OpenAI, Claude, Llama)
-- Cloud vector databases (Pinecone, ChromaDB, Weaviate)
-- Docker deployment
-- User authentication
 
 ---
 
@@ -225,12 +137,10 @@ ajitnews-ai/
 
 B.Tech in Electronics & Communication Engineering
 
-Passionate about Artificial Intelligence, Generative AI, Data Analytics, Machine Learning, and Software Development.
+Interested in Artificial Intelligence, Machine Learning, Data Analytics, and Software Development.
 
 ---
 
 ## 📄 License
 
-This project is licensed under the **MIT License**.
-
-Feel free to fork, modify, and use it for learning or personal projects.
+This project is intended for educational and learning purposes.
