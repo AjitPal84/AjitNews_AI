@@ -10,8 +10,6 @@ Instead of manually reading lengthy news articles, users can quickly obtain summ
 
 <img width="1920" height="1080" alt="Screenshot (3445)" src="https://github.com/user-attachments/assets/0d7d8bff-9baa-4dbf-8723-03c7d42cba19" />
 
-> Add your application screenshot inside the `assets/` folder and update the image path above.
-
 ---
 
 ## ✨ Features
@@ -131,10 +129,6 @@ Create a `.env` file inside the project root.
 ```env
 GOOGLE_API_KEY=your_google_gemini_api_key
 ```
-
-You can obtain a free API key from **Google AI Studio**.
-
----
 
 ## ▶️ Run the Application
 
